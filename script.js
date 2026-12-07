@@ -307,7 +307,7 @@ function askBanduq() {
   ) {
 
     answer =
-      "لو عندك محل، انزل لقسم «سجّل محلك على وصّل»، واملأ اسم النشاط ورقم التواصل والعنوان ووصف المنتجات. هنراجع طلبك ونتواصل معاك.";
+      "لو عندك محل، اضغطي على تاب «سجّل محلك» فوق، واملأ اسم النشاط ورقم التواصل والعنوان ووصف المنتجات. هنراجع طلبك ونتواصل معاك.";
 
   }
 
@@ -321,7 +321,7 @@ function askBanduq() {
   ) {
 
     answer =
-      "أهلاً بيك في فريق وصّل! افتح قسم «عايز أشتغل مندوب»، واكتب اسمك ورقمك ووسيلة التوصيل.";
+      "أهلاً بيك في فريق وصّل! اضغطي على تاب «كن مندوب» فوق، واكتبي اسمك ورقمك ووسيلة التوصيل.";
 
   }
 
@@ -396,6 +396,72 @@ document
     }
 
   });
+
+
+// ==================================
+// 11. TABS مع شاشة تحميل
+// ==================================
+
+const pages = document.querySelectorAll(".page");
+const tabLinks = document.querySelectorAll(".tabbar a");
+const tabLoader = document.getElementById("tabLoader");
+const DEFAULT_PAGE = "home";
+const LOADER_TIME = 700;
+
+let loaderTimer;
+
+function activatePage(current) {
+
+  pages.forEach((page) => {
+    page.classList.toggle(
+      "active",
+      page.dataset.page === current
+    );
+  });
+
+  tabLinks.forEach((link) => {
+    link.classList.toggle(
+      "active",
+      link.dataset.page === current
+    );
+  });
+
+  window.scrollTo(0, 0);
+
+}
+
+function showPage(name, withLoader = true) {
+
+  const exists = [...pages].some(
+    (page) => page.dataset.page === name
+  );
+
+  const current = exists ? name : DEFAULT_PAGE;
+
+  if (!withLoader) {
+    activatePage(current);
+    return;
+  }
+
+  clearTimeout(loaderTimer);
+
+  tabLoader.classList.add("show");
+
+  loaderTimer = setTimeout(() => {
+
+    activatePage(current);
+
+    tabLoader.classList.remove("show");
+
+  }, LOADER_TIME);
+
+}
+
+window.addEventListener("hashchange", () => {
+  showPage(location.hash.slice(1));
+});
+
+showPage(location.hash.slice(1), false);
 
 
 // ==================================
