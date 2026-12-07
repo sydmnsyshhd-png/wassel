@@ -15,7 +15,7 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   scroll-padding-top: 90px;
 }
 
@@ -1421,6 +1421,284 @@ footer > small {
   .toast {
     top: 82px;
     width: calc(100% - 30px);
+  }
+
+}
+
+/* ==================================
+   TABS
+================================== */
+
+.tabbar {
+  position: sticky;
+  top: 82px;
+  z-index: 19;
+  display: flex;
+  gap: 10px;
+  padding: 12px 7%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  background: #f8f8f2e6;
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #e8ebe4;
+}
+
+.tabbar::-webkit-scrollbar {
+  display: none;
+}
+
+.tabbar a {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  color: #53645a;
+  transition: transform .25s, background .25s, color .25s, box-shadow .25s;
+}
+
+.tabbar a:hover {
+  transform: translateY(-2px);
+  border-color: var(--green);
+}
+
+.tabbar a.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+  box-shadow: 0 10px 22px #102a2a33;
+}
+
+main {
+  min-height: 70vh;
+}
+
+/* Only the active tab is displayed */
+.page:not(.active) {
+  display: none;
+}
+
+.page.active {
+  animation: pageIn .7s cubic-bezier(.2, .8, .2, 1) backwards;
+}
+
+@keyframes pageIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+/* Staggered reveal of cards */
+.page.active .choice-card,
+.page.active .product-card,
+.page.active .panel,
+.page.active .form-aside,
+.page.active .rider-copy,
+.page.active .rider-form {
+  animation: rise .8s cubic-bezier(.2, .8, .2, 1) backwards;
+}
+
+.page.active .choice-card:nth-child(2),
+.page.active .product-card:nth-child(2) {
+  animation-delay: .12s;
+}
+
+.page.active .choice-card:nth-child(3),
+.page.active .product-card:nth-child(3) {
+  animation-delay: .24s;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Tab loader (3 dots) */
+.tab-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--cream);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .25s, visibility .25s;
+}
+
+.tab-loader.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.tab-loader span {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--ink);
+  animation: dotBounce 1s ease-in-out infinite;
+}
+
+.tab-loader span:nth-child(2) {
+  background: #78a83d;
+  animation-delay: .15s;
+}
+
+.tab-loader span:nth-child(3) {
+  background: var(--green);
+  animation-delay: .3s;
+}
+
+@keyframes dotBounce {
+  0%, 80%, 100% {
+    transform: translateY(0) scale(.8);
+    opacity: .5;
+  }
+  40% {
+    transform: translateY(-16px) scale(1.1);
+    opacity: 1;
+  }
+}
+
+/* ==================================
+   ANIMATIONS
+================================== */
+
+/* Hero text shine */
+.hero h1 em {
+  background: linear-gradient(90deg, #5f9a2c, #2f8a78, #b8f36b, #5f9a2c);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shine 5s linear infinite;
+}
+
+@keyframes shine {
+  to {
+    background-position: 200% center;
+  }
+}
+
+/* Button shimmer */
+.btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 30%, #ffffff8c, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform .7s ease;
+  pointer-events: none;
+}
+
+.btn:hover::after {
+  transform: translateX(120%);
+}
+
+/* Mascot bounce */
+.mascot {
+  animation: bob 3s ease-in-out infinite;
+}
+
+@keyframes bob {
+  0%, 100% {
+    transform: translateY(0) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(4deg);
+  }
+}
+
+/* Icon wiggle on hover */
+.choice-card:hover .choice-icon {
+  animation: wiggle .6s ease;
+}
+
+@keyframes wiggle {
+  0%, 100% {
+    transform: rotate(0) scale(1);
+  }
+  25% {
+    transform: rotate(-12deg) scale(1.12);
+  }
+  75% {
+    transform: rotate(12deg) scale(1.12);
+  }
+}
+
+/* Product card glow */
+.product-card:hover {
+  border-color: var(--green);
+  box-shadow: 0 18px 40px #1a3c2514;
+}
+
+/* Animated background for the order form */
+.order-section {
+  background: linear-gradient(-45deg, #edf3e7, #f7fbf2, #fff3e4, #edf3e7);
+  background-size: 300% 300%;
+  animation: bgShift 16s ease infinite;
+}
+
+@keyframes bgShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Mobile tabbar */
+@media (max-width: 560px) {
+
+  .tabbar {
+    top: 70px;
+    padding: 10px 5%;
+  }
+
+  .tabbar a {
+    font-size: 11px;
+    padding: 9px 13px;
+  }
+
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 
 }
