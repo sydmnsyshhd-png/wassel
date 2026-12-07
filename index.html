@@ -61,10 +61,27 @@
 
   </header>
 
+  <!-- شريط التابات -->
+  <nav class="tabbar" aria-label="الأقسام">
+    <a href="#home" data-page="home"><span>🏠</span> الرئيسية</a>
+    <a href="#how" data-page="how"><span>🧭</span> إزاي بنشتغل</a>
+    <a href="#order" data-page="order"><span>🛍️</span> اطلب دلوقتي</a>
+    <a href="#shops" data-page="shops"><span>🏪</span> المتاجر</a>
+    <a href="#merchant" data-page="merchant"><span>🏬</span> سجّل محلك</a>
+    <a href="#rider" data-page="rider"><span>🛵</span> كن مندوب</a>
+  </nav>
+
+  <!-- شاشة التحميل بين التابات -->
+  <div class="tab-loader" id="tabLoader" aria-hidden="true">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
   <main>
 
     <!-- Hero Section -->
-    <section class="hero" id="home">
+    <section class="hero page" id="home" data-page="home">
 
       <div class="hero-glow glow-one"></div>
       <div class="hero-glow glow-two"></div>
@@ -164,7 +181,7 @@
     </section>
 
     <!-- خطوات الخدمة -->
-    <section class="quick-strip">
+    <section class="quick-strip page" data-page="home">
 
       <div>
         <b>01</b>
@@ -188,7 +205,7 @@
     </section>
 
     <!-- الاختيارات الرئيسية -->
-    <section class="section" id="how">
+    <section class="section page" id="how" data-page="how">
 
       <div class="section-heading">
 
@@ -260,7 +277,7 @@
     </section>
 
     <!-- نموذج طلب العميل -->
-    <section class="order-section section" id="order">
+    <section class="order-section section page" id="order" data-page="order">
 
       <div class="section-heading">
 
@@ -383,7 +400,7 @@
     </section>
 
     <!-- المتاجر -->
-    <section class="section shops-section" id="shops">
+    <section class="section shops-section page" id="shops" data-page="shops">
 
       <div class="section-heading">
 
@@ -461,7 +478,7 @@
     </section>
 
     <!-- تسجيل المحلات -->
-    <section class="merchant-section section" id="merchant">
+    <section class="merchant-section section page" id="merchant" data-page="merchant">
 
       <div class="section-heading">
 
@@ -559,7 +576,7 @@
     </section>
 
     <!-- تسجيل المندوبين -->
-    <section class="rider-section section" id="rider">
+    <section class="rider-section section page" id="rider" data-page="rider">
 
       <div class="rider-copy">
 
@@ -623,7 +640,7 @@
     <p>كل طلب ليه طريق.. وطريقه وصّل.</p>
 
     <small>
-      © 2026 WASSEL. جميع الحقوق محفوظة.
+      ©️ 2026 WASSEL. جميع الحقوق محفوظة.
     </small>
 
   </footer>
